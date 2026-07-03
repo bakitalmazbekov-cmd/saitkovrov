@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* 3D Perspective Transformations for Virtual Room Visualizer */
+.perspective-living {
+  transform: perspective(800px) rotateX(58deg) rotateZ(-15deg) translateY(60px) scale(0.85);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.perspective-lounge {
+  transform: perspective(800px) rotateX(52deg) rotateZ(12deg) translateY(80px) scale(0.8);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.perspective-bedroom {
+  transform: perspective(900px) rotateX(62deg) rotateZ(-30deg) translateY(40px) scale(0.7);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.perspective-office {
+  transform: perspective(750px) rotateX(48deg) rotateZ(0deg) translateY(100px) scale(0.9);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Custom Scrollbar for Luxury Feeling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f8fafc;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Beautiful luxury carpet repeating weave background pattern */
+.luxury-carpet-pattern {
+  background-color: #faf9f5; /* Antique warm white */
+  background-image: 
+    /* Repeating geometric diamonds representing traditional rug medallions */
+    url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40 Z' fill='none' stroke='%23b45309' stroke-width='0.75' stroke-opacity='0.05'/%3E%3Cpath d='M40 10 L70 40 L40 70 L10 40 Z' fill='none' stroke='%23b45309' stroke-width='0.5' stroke-opacity='0.03'/%3E%3Ccircle cx='40' cy='40' r='3.5' fill='%23b45309' fill-opacity='0.07'/%3E%3Cpath d='M0 0 L8 8 M80 0 L72 8 M0 80 L8 72 M80 80 L72 72' stroke='%23b45309' stroke-width='0.5' stroke-opacity='0.04'/%3E%3C/svg%3E"),
+    /* Horizontal lines of weave thread */
+    repeating-linear-gradient(0deg, rgba(180, 83, 9, 0.02), rgba(180, 83, 9, 0.02) 1px, transparent 1px, transparent 3px),
+    /* Vertical lines of weave thread */
+    repeating-linear-gradient(90deg, rgba(180, 83, 9, 0.02), rgba(180, 83, 9, 0.02) 1px, transparent 1px, transparent 3px);
+  background-size: 80px 80px, 3px 3px, 3px 3px;
+}
+
+/* Carpet Configurator Shimmer Patterns */
+@keyframes weave-shimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.weave-bg-shimmer {
+  background-size: 200% 200%;
+  animation: weave-shimmer 6s ease infinite;
+}
